@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Employee Registration</title>
+
+<style>
+    body {
+        background: linear-gradient(to right, #dce35b, #45b649);
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+    .container {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.2);
+        width: 380px;
+        text-align: center;
+    }
+    h1 {
+        color: #333;
+        margin-bottom: 20px;
+    }
+    input[type="text"], input[type="number"] {
+        width: 90%;
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        outline: none;
+        transition: 0.3s;
+    }
+    input[type="text"]:focus, input[type="number"]:focus {
+        border-color: #45b649;
+        box-shadow: 0 0 5px #45b649;
+    }
+    input[type="submit"], input[type="reset"] {
+        background: #45b649;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        margin: 10px;
+        transition: 0.3s;
+    }
+    input[type="submit"]:hover, input[type="reset"]:hover {
+        background: #388e3c;
+        transform: scale(1.05);
+    }
+    .error {
+        color: red;
+        font-size: 14px;
+        margin-top: 10px;
+    }
+</style>
+
+<script>
+function validateForm() {
+    let id = document.forms["empForm"]["id"].value;
+    let name = document.forms["empForm"]["name"].value.trim();
+    let age = document.forms["empForm"]["age"].value;
+    let salary = document.forms["empForm"]["salary"].value;
+    let desig = document.forms["empForm"]["desig"].value.trim();
+
+    let errorMsg = "";
+
+    // ID validation
+    if (id === "" || isNaN(id) || id <= 0) {
+        errorMsg += "⚠️ ID must be a valid positive number.<br>";
+    }
+
+    // Name validation (min 2, max 10)
+    if (name.length < 2 || name.length > 10) {
+        errorMsg += "⚠️ Name must be between 2 and 10 characters.<br>";
+    }
+
+    // Age validation (18 to 60 inclusive)
+    if (age === "" || isNaN(age) || age < 18 || age > 60) {
+        errorMsg += "⚠️ Age must be between 18 and 60.<br>";
+    }
+
+    // Salary validation
+    if (salary === "" || isNaN(salary) || salary < 25000) {
+        errorMsg += "⚠️ Salary must be at least 25000.<br>";
+    }
+
+    // Designation validation
+    if (desig === "") {
+        errorMsg += "⚠️ Designation cannot be empty.<br>";
+    }
+
+    // Show errors
+    if (errorMsg !== "") {
+        document.getElementById("errorBox").innerHTML = errorMsg;
+        return false; // prevent form submit
+    }
+
+    return true; // allow submit
+}
+</script>
+</head>
+<body>
+<div class="container">
+    <h1>Employee Registration</h1>
+    <form name="empForm" action="FirstServlet" method="get" onsubmit="return validateForm()">
+        <input type="number" name="id" placeholder="Employee ID"><br>
+        <input type="text" name="name" placeholder="Full Name (2–10 chars)"><br>
+        <input type="number" name="age" placeholder="Age (18–60)"><br>
+        <input type="number" name="salary" placeholder="Salary (min 25000)"><br>
+        <input type="text" name="desig" placeholder="Designation"><br>
+        <div id="errorBox" class="error"></div><br>
+        <input type="submit" value="Register">
+        <input type="reset" value="Clear">
+    </form>
+</div>
+</body>
+</html>

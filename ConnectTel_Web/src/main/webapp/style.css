@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+:root {
+  --primary: #1862ad;
+  --secondary: #0de3c9;
+  --accent: #ffb547;
+  --shadow: 0 8px 36px 0 #1631541d;
+  --bg-gradient: linear-gradient(120deg, #e9f5ff 0%, #fef7e1 100%);
+  --card-bg: #fff;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Roboto', Arial, sans-serif;
+  background: var(--bg-gradient);
+  color: #222;
+}
+
+.container {
+  max-width: 680px;
+  margin: 48px auto 60px auto;
+  padding: 28px 20px;
+  background: var(--card-bg);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+
+h1 {
+  text-align: center;
+  font-size: 2.3rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--primary);
+  margin-bottom: 24px;
+}
+.gradient-text {
+  background: linear-gradient(90deg, var(--secondary), var(--accent) 70%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.input-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+}
+
+.group span {
+  font-weight: 400;
+  font-size: 0.95em;
+  color: #555;
+  margin-left: 4px;
+}
+
+.input-form input[type="number"] {
+  font-size: 1.1rem;
+  padding: 10px 14px;
+  border: 1px solid #d1e2f3;
+  border-radius: 10px;
+  background-color: #fafdff;
+  color: #303850;
+  width: 240px;
+  outline: none;
+  margin-top: 6px;
+  box-shadow: 0 4px 20px #d3e2f725;
+  transition: border-color 0.3s ease;
+}
+.input-form input[type="number"]:focus {
+  border-color: var(--primary);
+}
+
+.ott-group {
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+}
+
+.toggle input[type="checkbox"] {
+  display: none;
+}
+.toggle .sw {
+  background: #eceffa;
+  border-radius: 16px;
+  padding: 8px 18px;
+  margin-right: 12px;
+  color: #46546d;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, box-shadow 0.25s;
+  font-weight: 600;
+  border: 2.5px solid #e1e7fb;
+  margin-left: 4px;
+  user-select: none;
+  box-shadow: 0 0 0 transparent;
+}
+.toggle input:checked + .sw {
+  background: var(--secondary);
+  color: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 0 10px 1px #0de3c965;
+}
+.toggle .sw:hover {
+  border-color: var(--primary);
+}
+
+.animated-btn {
+  margin: 18px 0 0 0;
+  padding: 16px 0;
+  background: linear-gradient(100deg, var(--primary), var(--secondary) 75%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.22em;
+  border: none;
+  border-radius: 14px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 6px 22px 0 #10779430;
+  transition: transform 0.23s ease, box-shadow 0.21s ease;
+  width: 100%;
+}
+.animated-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 0 41px 3px #0de3c966;
+  background: linear-gradient(100deg, var(--secondary) 20%, var(--primary) 80%);
+}
+
+/* Cards Grid */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(240px,1fr));
+  gap: 22px;
+  margin-bottom: 18px;
+}
+
+/* Single Plan Cards */
+.plan-card, .result-card {
+  background: #fcffff;
+  border-radius: 16px;
+  box-shadow: 0 3px 16px #144b7a2b;
+  padding: 18px 22px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: box-shadow 0.23s ease;
+  cursor: default;
+}
+
+.plan-card:hover, .result-card:hover {
+  box-shadow: 0 9px 26px #0b357a59;
+}
+
+.plan-name {
+  font-weight: 700;
+  font-size: 1.24em;
+  color: var(--primary);
+  letter-spacing: 0.01em;
+  margin-bottom: 4px;
+}
+
+.plan-price {
+  color: var(--secondary);
+  font-weight: 600;
+  font-size: 1.12em;
+}
+
+.plan-detail-line {
+  font-weight: 500;
+  font-size: 0.96em;
+  color: #425574dd;
+  letter-spacing: 0.005em;
+}
+
+.ott-list {
+  font-weight: 600;
+  color: #0e9584;
+  font-size: 1em;
+  margin-top: 6px;
+}
+
+/* Recommended plan highlight */
+.result-card.recommended {
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 30px 4px #ffb54780;
+  transform: scale(1.04);
+  cursor: default;
+}
+.recommend-msg {
+  text-align: center;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 1.3em;
+  margin-top: 12px;
+  user-select: none;
+}

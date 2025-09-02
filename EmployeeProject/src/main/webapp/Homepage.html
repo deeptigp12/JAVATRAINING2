@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Banking Dashboard</title>
+<style>
+    /* General Page Style */
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .dashboard {
+        background: #fff;
+        border-radius: 20px;
+        padding: 40px;
+        width: 350px;
+        text-align: center;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    h1 {
+        margin-bottom: 30px;
+        color: #333;
+        font-size: 26px;
+        letter-spacing: 1px;
+    }
+
+    /* Button Style */
+    .btn {
+        background: #667eea;
+        color: white;
+        padding: 15px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-size: 18px;
+        font-weight: bold;
+        display: block;
+        margin: 15px auto;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: rgba(255,255,255,0.15);
+        transform: rotate(45deg);
+        transition: 0.5s;
+    }
+
+    .btn:hover::before {
+        top: -30%;
+        left: -30%;
+    }
+
+    .btn:hover {
+        background: #5a67d8;
+        transform: scale(1.05);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+    }
+
+    /* Icon Style */
+    .btn span {
+        font-size: 22px;
+        margin-right: 8px;
+    }
+
+    /* Fade-in animation */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+<body>
+
+<div class="dashboard">
+    <h1>🏦 Banking Dashboard</h1>
+    <a href="CreateAccount.html" class="btn"><span>➕</span>Create Account</a>
+    <a href="CheckBalance.html" class="btn"><span>💰</span>Check Balance</a>
+    <a href="Deposit.html" class="btn"><span>📥</span>Deposit Money</a>
+    <a href="Withdraw.html" class="btn"><span>📤</span>Withdraw Money</a>
+    <a href="DeleteAccount.html" class="btn"><span>❌</span>Delete Account</a>
+</div>
+
+</body>
+</html>

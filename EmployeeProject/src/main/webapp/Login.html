@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+
+<style>
+    body {
+        background: linear-gradient(to right, #00c6ff, #0072ff);
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+    .container {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.2);
+        width: 350px;
+        text-align: center;
+    }
+    h1 {
+        color: #333;
+        margin-bottom: 20px;
+    }
+    input[type="text"], input[type="password"] {
+        width: 90%;
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        outline: none;
+        transition: 0.3s;
+    }
+    input[type="text"]:focus, input[type="password"]:focus {
+        border-color: #0072ff;
+        box-shadow: 0 0 5px #0072ff;
+    }
+    input[type="submit"], input[type="reset"] {
+        background: #0072ff;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        margin: 10px;
+        transition: 0.3s;
+    }
+    input[type="submit"]:hover, input[type="reset"]:hover {
+        background: #005bb5;
+        transform: scale(1.05);
+    }
+    .error {
+        color: red;
+        font-size: 14px;
+        margin-top: 10px;
+    }
+</style>
+
+<script>
+function validateLogin() {
+    let uname = document.forms["loginForm"]["username"].value.trim();
+    let pass = document.forms["loginForm"]["password"].value.trim();
+    let errorMsg = "";
+
+    // Username validation
+    if (uname === "" || uname.length < 4) {
+        errorMsg += "⚠️ Username must be at least 4 characters.<br>";
+    }
+
+    // Password validation
+    if (pass === "" || pass.length < 4) {
+        errorMsg += "⚠️ Password must be at least 4 characters.<br>";
+    }
+
+    if (errorMsg !== "") {
+        document.getElementById("errorBox").innerHTML = errorMsg;
+        return false; // stop form submission
+    }
+
+    return true; // allow submit
+}
+</script>
+</head>
+<body>
+<div class="container">
+    <h1>Login</h1>
+    <form name="loginForm" action="LoginPage" method="post" onsubmit="return validateLogin()">
+        <input type="text" name="username" placeholder="Enter Username"><br>
+        <input type="password" name="password" placeholder="Enter Password"><br>
+        <div id="errorBox" class="error"></div><br>
+        <input type="submit" value="Login">
+        <input type="reset" value="Clear">
+    </form>
+</div>
+</body>
+</html>

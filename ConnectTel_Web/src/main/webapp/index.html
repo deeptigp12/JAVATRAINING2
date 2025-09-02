@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ConnectTel Plan Advisor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1><span>&#128241;</span> ConnectTel <span class="gradient-text">Plan Advisor</span></h1>
+
+    <!-- All Plans Grid -->
+    <h2 style="text-align:center; margin-bottom:16px;">Available Plans</h2>
+    <div id="planCardsContainer" class="cards-grid"></div>
+
+    <!-- Input Form -->
+    <form class="input-form" onsubmit="event.preventDefault(); onSubmit();">
+      <div class="group">
+        <label>Voice minutes <span>(30 days)</span></label>
+        <input type="number" id="minutes" min="0" placeholder="e.g. 650" required />
+      </div>
+      <div class="group">
+        <label>SMS count <span>(30 days)</span></label>
+        <input type="number" id="sms" min="0" placeholder="e.g. 350" required />
+      </div>
+      <div class="group">
+        <label>Data usage <span>(MB, 30 days)</span></label>
+        <input type="number" id="dataMB" min="0" placeholder="e.g. 8192" required />
+      </div>
+      <div class="group ott-group">
+        <label>OTT Needed:</label>
+        <span class="toggle">
+          <input type="checkbox" id="netflix" />
+          <label for="netflix" class="sw">Netflix</label>
+        </span>
+        <span class="toggle">
+          <input type="checkbox" id="prime" />
+          <label for="prime" class="sw">Prime</label>
+        </span>
+        <span class="toggle">
+          <input type="checkbox" id="hotstar" />
+          <label for="hotstar" class="sw">Hotstar</label>
+        </span>
+        <span class="toggle">
+          <input type="checkbox" id="spotify" />
+          <label for="spotify" class="sw">Spotify</label>
+        </span>
+      </div>
+      <button type="submit" class="animated-btn">🎯 Find My Best Plan</button>
+    </form>
+
+    <!-- Results Cards -->
+    <h2 style="text-align:center; margin:40px 0 16px;">Plan Comparison</h2>
+    <div id="result" class="cards-grid"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
