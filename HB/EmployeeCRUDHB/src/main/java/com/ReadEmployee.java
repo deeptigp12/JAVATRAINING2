@@ -16,6 +16,10 @@ public class ReadEmployee {
         int id = sc.nextInt();
 
         Employee e = session.get(Employee.class, id);
+//        
+//        Employee e = session.load(Employee.class, id);
+//        System.out.println("Proxy object class: " + e.getClass().getName());
+        
         if (e != null) {
             System.out.println("Employee Details:");
             System.out.println("ID: " + e.getId());
@@ -23,7 +27,8 @@ public class ReadEmployee {
             System.out.println("Age: " + e.getAge());
             System.out.println("Salary: " + e.getSalary());
             System.out.println("Designation: " + e.getDesig());
-        } else {
+      } 
+           else {
             System.out.println("Employee not found!");
         }
 
